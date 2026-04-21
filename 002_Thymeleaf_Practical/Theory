@@ -1,0 +1,110 @@
+
+
+								Conditional in Thymeleaf
+----------------------------------------------------------------------------------------------
+
+1. Elvis Operator                        if-unless                       switch-case
+
+-> condition ? "true" : "false"      
+
+	
+		<h1>
+		User is : 
+			<span
+				th:style="${isActive} ? 'color : green' : 'color : red' "
+				th:text="${isActive} ? 'ACTIVE' : 'NOT ACTIVE' ">
+			</span>
+	 </h1>
+	 
+	 
+	 --------------------------------------------------------------------------------------------------------------
+
+
+
+2. If - unless
+------------------------------------
+
+	th:if 
+		// if true then execute
+	th:unless
+		// if false then execute
+
+   -------------------------------
+	
+	<div>
+	
+		<h1 th:if = "${gender} == 'M' ">Male</h1>
+		<h1 th:unless = "${gender} == 'M' ">FeMale</h1>
+	
+	</div>
+	
+
+
+
+---------------------------------------------------------------------------------------------------
+
+
+
+3. Switch cases
+----------------------------
+
+
+
+
+	<div th:switch = "${#lists.size(mylist)}">
+	
+		<h1 th:case = "'0'">List contain zero elements</h1>
+		<h2 th:case = "'1'">List contain 1 element</h2>
+		<h2 th:case = "*">List contain more than one elements</h2>
+	</div>
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+						  					Including Fragments
+------------------------------------------------------------------------------------------------------------------------
+
+	
+	1. th:replace
+	2. th:insert
+	3. th:include
+	
+	
+	
+	
+  # about page                         			# footer
+  --------------          			  			--------------------------
+		  										    <footer th:fragment = "footer2">
+   <footer th:include/insert/replace>						// to create fragment
+		  											</footer>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

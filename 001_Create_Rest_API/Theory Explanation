@@ -1,0 +1,142 @@
+
+GET  --> 
+PUT
+POST
+DELETE
+
+
+ 
+Client -->  
+	- create
+	- read
+	- update
+	- delete
+	
+	
+	
+	
+--------------------------------------------------------------------------------------------------
+HTTP Methods   |    URL					|   Description  			|  Valid HTTP status code    |
+--------------------------------------------------------------------------------------------------
+               |						|							|
+Post		   | /books					| create a book 			| 201                        |
+--------------------------------------------------------------------------------------------------
+Get		   	   | /books/{bookId}		| Read a book				| 200                        |
+--------------------------------------------------------------------------------------------------
+Put		       | /books/{bookId}		| Update a book 			| 200                        |
+--------------------------------------------------------------------------------------------------
+Delete		   | /books/{bookId}		| Delete a book 			| 204                        |
+--------------------------------------------------------------------------------------------------
+Get		       | /books					| Retrieve all books 		| 200, 204, 206              |
+--------------------------------------------------------------------------------------------------
+
+
+
+
+	@GetMapping("/books")
+	public ResponseEntity<List<Book>> getBooks() {
+
+		List<Book> list = bookService.getAllBooks();
+		
+		if (list.size() <= 0) {
+			
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+		
+		return ResponseEntity.of(Optional.of(list));
+	}
+
+
+----------------------------------------------------------------------------------------------------------------------------
+
+
+	@GetMapping("/books/{id}")
+	public ResponseEntity<Book> getBook(@PathVariable("id") int id) {
+		
+		Book book = bookService.getById(id);
+		
+		if (book == null) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+		}
+		
+		return ResponseEntity.of(Optional.of(book));
+	}
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+	@PostMapping("/books")
+	public ResponseEntity<Book> addBook(@RequestBody Book book) {
+		
+		Book b = null;
+		
+		try {
+			b = this.bookService.addBook(book);
+			
+			return ResponseEntity.status(HttpStatus.CREATED).build();
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+			
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+		
+	}
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+	@DeleteMapping("/books/{bookid}")
+	public ResponseEntity<Void> deleteBoot(@PathVariable("bookid") int bookid) {
+		
+		 try {
+			 this.bookService.deleteBook(bookid);
+			 
+//			 return ResponseEntity.status(404).build();
+			 return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+		 }
+		 catch (Exception e) {
+			// TODO: handle exception
+			 e.printStackTrace();
+			 
+			 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		 }
+	
+	}
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+@PutMapping("/books/{bookid}")
+	public ResponseEntity<Book> updateBook(@RequestBody Book book, @PathVariable("bookid") int bookid) {
+		
+		
+		try {
+			
+			this.bookService.updateBook(book, bookid);
+			
+			return ResponseEntity.ok().body(book);
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+			e.printStackTrace();
+			
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+		
+	}
+
+
+
+
+
+

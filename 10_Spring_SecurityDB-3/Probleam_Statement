@@ -1,0 +1,50 @@
+
+22 -> Authentication and Authorization
+-------------------------------------------------------------------------------
+
+
+Steps :
+----------
+
+	Custom User class --> implements User
+	
+	CustomUserDetailsService class --> implements UserDetailsService
+	
+	
+	
+Create SecurityConfig class -->
+	
+	1. Create BCryptPasswordEncoder Bean
+	2. Create DaoProvider Bean -> UserDetails object, Password object
+	3. SecurityFilter chain configuration
+
+
+
+
+
+
+22 -> How to create custom login and logout page in spring security
+-------------------------------------------------------------------------------
+
+
+@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception { 
+		
+		http.csrf(csrf -> csrf.disable())
+        	.authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/").permitAll()
+                .anyRequest().authenticated()
+        ).formLogin().loginPage("/signin").loginProcessingUrl("/login").defaultSuccessUrl("/about").failureUrl("/invalid")
+        	.permitAll();
+    
+    return http.build();
+	}
+
+
+
+
+
+
+
+
+

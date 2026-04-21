@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymeleaf.org"
+	th:replace="~{ base :: layout(~{::title} , ~{::section} ) }">
+<head>
+	<meta charset="UTF-8" />
+	<title>Document</title>
+</head>
+<body>
+
+
+<section>
+		<!-- Your content for the index page -->
+
+		<div class="container">
+
+			<div class="row">
+
+				<div class="col-md-4 offset-4 mt-5">
+
+					<div class="card mt-5">
+
+						<div class="card-header text-center">
+							<h3>Login</h3>
+							
+							<th:block th:if = "${param.error} " class = "error">
+								
+								<p class = "text-center text-danger fs-5">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]</p>
+								
+							</th:block>
+							
+							
+							<th:block th:if = "${param.logout}">
+								
+								<p class = "text-center text-success fs-5">Logout Successfully</p>
+								
+							</th:block>
+							
+							
+						</div>
+						
+						<div class="card-body">
+
+							<form action = "userLogin" method = "post" > 
+								
+								<label>Email  </label>
+								<input type = "email" placeholder = "enter your name" name = "username" class = "form-control mb-1" required = "required">
+								
+								<label>Password  </label>
+								<input type = "password" placeholder = "enter your name" name = "password" class = "form-control mb-1" required = "required">															
+								
+								<div class = "text-center">
+									<button class = "btn btn-warning mt-3">Login</button> <br>
+									
+									<!-- <i class="fa-2 fa-brands fa-facebook" ></i> <i class="fa-brands fa-google ml-3"></i> -->
+									
+											   <!-- Google Login -->
+									<a href="/oauth2/authorization/google" class="btn btn-custom btn-google mb-2">
+                        				<!-- <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo"> -->
+                        				<span class = "fa-2 fa-brands fa-facebook"></span>
+                      					  Login with Google
+                   					</a>
+                   						 
+                   						 <br>
+                   						  <!-- Facebook Login -->
+                   				 	<a href="/oauth2/authorization/facebook" class="btn btn-custom btn-facebook">
+                       					 <!-- <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Logo"> -->
+                       					 <span class="fa-brands fa-google ml-3"></span>Login with Facebook
+                    				</a>
+								</div>
+								
+							</form>
+						</div>
+						
+						<div class="card-footer text-center">
+							<p class="fs-6">
+								don't have an account ?
+								<a href = "registration" class = "text-decoration-none">register</a>
+							</p>
+						</div>
+						
+					 
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+	</section>
+
+	
+</body>
+</html>

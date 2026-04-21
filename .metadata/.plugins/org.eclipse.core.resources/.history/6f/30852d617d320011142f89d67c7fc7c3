@@ -1,0 +1,23 @@
+package com.dhanraj.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserResponseDTO {
+
+	private int id;
+	
+	private String name;
+	
+	private String email;
+	
+	private String password;
+	
+	private String status;
+	
+	private String category;
+}

@@ -1,0 +1,46 @@
+package com.dhanraj.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.dhanraj.DTO.ProductRequestDTO;
+import com.dhanraj.DTO.ProductResponseDTO;
+import com.dhanraj.service.ProductService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/product")
+public class ProductController { 
+
+	private final ProductService productService;
+	
+	
+	@PostMapping("/saveProduct")
+	public ResponseEntity<?> addProduct(@RequestBody ProductRequestDTO productRequestDTO){
+		
+		try {
+			return ResponseEntity.ok(this.productService.addProduct(productRequestDTO));
+		} catch (Exception e) {
+			return ResponseEntity.badRequest().body(e.getMessage());
+		}
+	}
+	
+	
+	@GetMapping("/allProducts")
+	public ResponseEntity<?> getAllProducts(@RequestBody ProductResponseDTO dto){
+		
+		try { 
+			return ResponseEntity.ok(this.productService.getAllProducts());
+		}
+		catch (Exception e) {
+			return ResponseEntity.notFound().build();
+		}
+	}
+	
+}

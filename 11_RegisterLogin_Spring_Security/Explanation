@@ -1,0 +1,375 @@
+
+
+24. Register and login page
+----------------------------------------------
+
+
+Here we follow the 3 layer architecture like : 
+
+			1. Controller Layer
+					-> request jobhi aane wala hoga --> html Pages
+					
+	----------------------------------------------------------------------------------------------------
+					
+					** Controller Package
+					---------------------------------------
+					
+						-> class HomeController --> for mapping all pages	
+						
+					
+										@Controller
+										public class HomeController {
+										
+											
+											@GetMapping("/")
+											public String index() {
+												return "index";
+											}
+										}
+	
+					
+			2. Service Layer
+					-> all the logic and approach we can write here
+					
+			3. Repository Layer or DAO Layer:
+					-> after containing database whatever logic or operations that we want to write we can do here
+					
+					
+					
+					
+					
+					
+					
+					
+			application.properties class --> data base connectivity
+			----------------------------------------------------------
+			
+					spring.datasource.url= jdbc:mysql://localhost:3306/spring_securityDB
+					spring.datasource.driver-class-name = com.mysql.cj.jdbc.Driver
+					spring.datasource.username = root
+					spring.datasource.password = Dhanraj@143
+					spring.jpa.hibernate.ddl-auto=update
+					
+					
+					
+					
+					
+Steps : 1
+--------------------------
+		
+		1. first design registration page.
+		2. Then, created a 'User' class in entity package. (registration form fields)
+		3. After that we created an interface in repository package like : interface UserRepo and extends JpaRepository(User, Integer)
+				...here we can perform all operations with database such insert, update, delete, etc.
+		4. Then, in service package, we created UserService interface and 
+			
+				code ->
+				---------
+				
+				public User saveUser(User user);
+			
+		5. create UserServiveImplementation class that implements UserService interface.
+		
+		
+				code -> to save new user data
+				----------------------------------------------------------------
+				
+				
+				public class UserServiveImplementation implements UserService{
+
+					private UserRepo userRepo;
+					
+					@Override
+					public User saveUser(User user) {
+						
+						User newuser = userRepo.save(user);
+						
+						return newuser;
+					}
+					
+				}
+		
+		
+		6. then go the controller class and create one method saveUser() and add anotation PostMapping
+			
+				code -> 
+				-----------------------------------------
+					@PostMapping("/saveUser")
+					public String saveUser(@ModelAttribute User user) { --> form fields name and entity class attributes name should be same.
+						
+						return "login";   --> if we want to redirect to the login page, if don't then we can write "register" also for the same page.
+						
+						return "redirect:/register";
+						
+					}
+		
+		
+		7. In the same method 
+		
+				code -> 
+				-----------------------------------------
+				
+						@Autowired  --> when we do this like autoWired then compulsary our UserServiceImplementation class @Service   
+						
+						
+						@Autowired  
+					    private UserService userService; // Inject UserService instance
+					
+						
+						
+						@PostMapping("/saveUser")
+						public String saveUser(@ModelAttribute User user) {
+							
+							User u = userService.saveUser(user);
+							
+							if (u != null) {
+								System.out.println("save successfully");
+							}
+							else {
+								System.out.println("error in server.");
+							}
+							
+							return "login";
+						}
+		
+		
+		
+
+
+
+Display message like register successful
+----------------------------------------------------------
+
+	1. In HTML file
+	---------------------
+					
+				<th:block th:if="${session.msg}">
+					
+					<p class = "text-center text-success fs-2">[[${session.msg}]]</p>
+					
+					<th:block th:text = "${@userServiceImplementation.removeSessionMessage()}"></th:block>
+				
+				</th:block>
+						 
+
+	
+	2. UserSerivice Interface
+	------------------------------
+	
+			public void removeSessionMessage();
+			
+			
+	
+	3. Implementation class of the above interface
+	---------------------------------------------------
+	
+			@Override
+			public void removeSessionMessage() {
+				 
+				HttpSession session = ((ServletRequestAttributes)(RequestContextHolder.getRequestAttributes())).getRequest().getSession(false);
+				
+				session.removeAttribute("msg");
+			}
+
+
+	
+	4. HomeController class
+	-------------------------------------------
+	
+			public String saveUser(@ModelAttribute User user, HttpSession httpSession) {
+		
+				User u = userService.saveUser(user);
+				
+				if (u != null) {
+		//			System.out.println("save successfully");
+					httpSession.setAttribute("msg", "Register Successfully");
+				}
+				else {
+		//			System.out.println("error in server.");
+					httpSession.setAttribute("msg", "Something went wrong");
+				}
+				
+		//		return "login";
+				return "redirect:/register";
+			}
+		
+		
+		
+		
+---------------------------------------------------------------------------------------------------------------------------------------------------
+															Spring Security
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	
+	
+	Steps to follow authentication with database
+	---------------------------------------------------
+	
+			1. customeUser class --> implements UserDetails
+			
+			2. CustomeUserDetailsService class --> implements UserDetailsService
+			
+			3. Create SecurityConfig class -->
+				
+					1-> Create BCryptPasswordEncoder Bean
+					2-> Create DaoProvider Bean --> userDetails object, Password encoder
+					3-> SecurityFilter chain configuration
+	
+
+
+---------------------------
+	Steps :
+---------------------------
+
+	1. first create config package
+		
+			-> create class CustomUser and implements UserDetails
+			
+				import user class
+				----------------------
+				
+					public class CustomUser implements UserDetails{
+	
+	
+					private User user;
+				
+					public CustomUser(User user) {
+						super();
+						this.user = user;
+					}
+				
+					@Override
+					public Collection<? extends GrantedAuthority> getAuthorities() {
+						 
+						SimpleGrantedAuthority authority = new SimpleGrantedAuthority(user.getRole());
+						
+						return Arrays.asList(authority);
+					}
+				
+					@Override
+					public String getPassword() {
+						 return user.getPassword();
+					}
+				
+					@Override
+					public String getUsername() {
+						 return user.getEmail();
+					}
+				
+				}
+				
+				
+	
+	2. create CustomeUserDetailsService class
+	--------------------------------------------------
+	
+	
+						-> first define this method
+						--------------------------------
+						
+								@Repository
+								public interface UserRepo extends JpaRepository<User, Integer>{
+								
+									public User findByEmail(String email);   
+								}
+
+
+
+		Step-2
+		-------------------------------------
+		
+			@Component
+			public class CustomeUserDetailsService implements UserDetailsService {
+				
+				@Autowired
+				private UserRepo userRepo;
+			
+				@Override
+				public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+					
+					User user = userRepo.findByEmail(username);
+			
+					if (user == null) {
+						
+						throw new UsernameNotFoundException("user not found");
+					}
+					else {
+						
+						return new CustomUser(user);
+					}
+					
+					
+				}
+			
+			}
+
+		
+		
+		
+		
+Now we want to provide a security		
+----------------------------------------------------------------
+
+3. Create SecurityConfig class -->
+				
+		1-> Create BCryptPasswordEncoder Bean
+		2-> Create DaoProvider Bean --> userDetails object, Password encoder
+		3-> SecurityFilter chain configuration
+
+
+
+---------------------------------------------------------------------------------------------------
+	1. first create a class SecurityConfig  ----->  1-> Create BCryptPasswordEncoder Bean
+	--------------------------------------------------------------------------------------------
+	
+	
+			@Configuration
+			@EnableWebSecurity
+			public class SecurityConfig {
+			
+				
+				@Bean
+				public BCryptPasswordEncoder passwordEncoder() {
+					return new BCryptPasswordEncoder();
+				}
+				
+				
+				@Bean
+				public UserDetailsService getUserDetailsService() {
+					
+					return new CustomeUserDetailsService();
+				}
+				
+			}
+		
+		
+		
+-------------------------------------------------------------------------------------------		
+		2-> Create DaoProvider Bean --> userDetails object, Password encoder
+-------------------------------------------------------------------------------------------
+
+
+	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+					
+					
+					
+					
+					
+					
+					
+					
+					

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>Conditional statement in thymeleaf</title>
+</head>
+<body>
+
+	<h1>Conditional statement in thymeleaf</h1>
+
+	<h1>
+		User is : 
+			<span
+				th:style="${isActive} ? 'color : green' : 'color : red' "
+				th:text="${isActive} ? 'ACTIVE' : 'NOT ACTIVE' ">
+			</span>
+	</h1>
+	
+	
+	<div>
+	
+		<h1 th:if = "${gender} == 'M' ">Male</h1>
+		<h1 th:unless = "${gender} == 'M' ">FeMale</h1>
+	
+	</div>
+	
+	
+	
+	<div th:switch = "${#lists.size(mylist)}">
+	
+		<h1 th:case = "'0'">List contain zero elements</h1>
+		<h2 th:case = "'1'">List contain 1 element</h2>
+		<h2 th:case = "*">List contain more than one elements</h2>
+	</div>
+	
+	
+	
+
+</body>
+</html>

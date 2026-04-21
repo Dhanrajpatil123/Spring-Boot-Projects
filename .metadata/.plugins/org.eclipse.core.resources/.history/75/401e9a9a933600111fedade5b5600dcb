@@ -1,0 +1,21 @@
+package com.dhanraj.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.dhanraj.DTO.ProductRequestDTO;
+import com.dhanraj.DTO.ProductResponseDTO;
+
+public interface ProductService {
+
+	Optional<ProductResponseDTO> addProduct(ProductRequestDTO productRequestDTO);
+	
+	List<ProductResponseDTO> getAllProducts();
+	
+	ProductResponseDTO getProductById(Long productId);
+	
+	ProductResponseDTO updateProduct(Long productId, ProductResponseDTO productResponseDTO);
+	
+	String deleteProductById(Long productId);
+	
+}

@@ -1,0 +1,14 @@
+package com.dhanraj.service;
+
+import java.util.List;
+
+import com.dhanraj.DTO.ProductRequestDTO;
+import com.dhanraj.DTO.ProductResponseDTO;
+
+public interface ProductService {
+
+	ProductResponseDTO addProduct(ProductRequestDTO productRequestDTO);
+	
+	List<ProductResponseDTO> getAllProducts();
+	
+}
