@@ -1,3 +1,2 @@
-2026/04/14-14:44:32.935 3144 Reusing MANIFEST D:\Spring boot\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage/MANIFEST-000001
-2026/04/14-14:44:33.001 3144 Recovering log #3
-2026/04/14-14:44:33.174 3144 Reusing old log D:\Spring boot\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage/000003.log 
+2026/07/23-21:41:47.589 2ad4 Creating DB D:\Spring boot\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage since it was missing.
+2026/07/23-21:41:47.683 2ad4 Reusing MANIFEST D:\Spring boot\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage/MANIFEST-000001

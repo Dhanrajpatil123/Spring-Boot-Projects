@@ -1,5 +1,0 @@
-package com.dhanraj.service;
-
-public interface ProductService {
-
-}
