@@ -37,6 +37,7 @@ public class AuthServiceImplementation implements AuthService {
     }
 
 
+
     @Override
     public ApiResponse userRegister(RegisterRequest registerRequest) {
 
@@ -52,9 +53,6 @@ public class AuthServiceImplementation implements AuthService {
 
         this.userRepository.save(user);
 
-        System.out.println(user);
-
-        System.out.println("User Saved");
 
         return new ApiResponse("Registration Successful", true);
     }
